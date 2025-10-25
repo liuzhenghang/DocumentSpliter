@@ -1,0 +1,16 @@
+version: '3.3'
+
+services:
+  document-spliter:
+    build: .
+    container_name: document-spliter
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./files:/app/files
+      - ./db:/app/db
+    restart: unless-stopped
+    environment:
+      - FLASK_ENV=production
+      - PYTHONUNBUFFERED=1
+
